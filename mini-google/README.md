@@ -116,44 +116,6 @@ mini-google/
 
 ---
 
-## 🔧 Extending the Project
-
-### Add real crawling
-```python
-# In backend/engine.py, replace seed_data with:
-from backend.crawler import crawl
-docs = crawl(seed_urls=["https://en.wikipedia.org/wiki/..."], max_pages=100)
+ddings = model.encode([doc["content"] for doc in docs])
 ```
 
-### Add Elasticsearch backend
-```python
-from elasticsearch import Elasticsearch
-es = Elasticsearch()
-es.index(index="pages", body=doc)
-```
-
-### Add vector/semantic search
-```python
-from sentence_transformers import SentenceTransformer
-model = SentenceTransformer('all-MiniLM-L6-v2')
-embeddings = model.encode([doc["content"] for doc in docs])
-```
-
----
-
-## 📈 Resume Bullet Points
-
-- Built hybrid search engine (BM25 + PageRank) from scratch; indexed 20 docs across 10 topics with sub-5ms query latency
-- Implemented custom inverted index with suffix-stripping stemmer and stop-word removal, zero external NLP dependencies  
-- Designed REST API (Flask) with autocomplete, stats, and search endpoints; served via production-grade Gunicorn
-- Engineered responsive dark-mode UI with CSS animations, live score visualization, and real-time result highlighting
-
----
-
-## 👤 Author
-
-Built as a portfolio/resume project demonstrating:
-- Information Retrieval fundamentals
-- Algorithm implementation (BM25, PageRank)  
-- Full-stack Python (Flask + Vanilla JS)
-- Production UI/UX design
